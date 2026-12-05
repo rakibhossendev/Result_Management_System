@@ -1097,10 +1097,6 @@ body::before {
   outline-offset: 2px;
 }
 
-/* ============================================
-   PRINT STYLES
-   ============================================ */
-
 @media print {
   body {
     background-color: var(--white);
