@@ -27,40 +27,35 @@
 <body>
   <!-- Navigation -->
   {% block navbar %}
-    <header class="rms-nav" id="rms-nav">
-      <nav class="navbar navbar-expand-md rms-nav-bar" aria-label="Main navigation">
-        <div class="container rms-nav-inner">
+    {# Links added by a page (nav_links block) show on the right. With none (home page) only the brand shows. #}
+    {% set extra_links = self.nav_links()|trim %}
+    <header class="nb" id="rms-nav">
+      <nav class="navbar navbar-expand-md nb-bar" aria-label="Main navigation">
+        <div class="container nb-inner">
 
-          <!-- Brand -->
-          <a class="rms-brand" href="{{ url_for('home.home') }}">
-            <span class="rms-brand-mark" aria-hidden="true">
+          <!-- Brand (click = home) -->
+          <a class="nb-brand" href="{{ url_for('home.home') }}" aria-label="Result Management System - Home">
+            <span class="nb-mark" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M5 20V11"/><path d="M12 20V4"/><path d="M19 20v-6"/></svg>
             </span>
-            <span class="rms-brand-name">Result Management System</span>
+            <span class="nb-name">Result Management System</span>
           </a>
 
+          {% if extra_links %}
           <!-- Mobile menu button -->
-          <button class="navbar-toggler rms-toggler" type="button"
+          <button class="navbar-toggler nb-toggler" type="button"
                   data-bs-toggle="collapse" data-bs-target="#navbarNav"
                   aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="rms-toggler-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="nb-bars" aria-hidden="true"><span></span><span></span></span>
           </button>
 
           <!-- Links -->
           <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto rms-links">
-              <li class="nav-item">
-                <a class="nav-link rms-link {% if request.endpoint == 'home.home' %}is-active{% endif %}" href="{{ url_for('home.home') }}">Home</a>
-              </li>
+            <ul class="navbar-nav ms-auto nb-links">
               {% block nav_links %}{% endblock %}
-              <li class="nav-item">
-                <a class="nav-link rms-link rms-link-ai" href="/ask">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></svg>
-                  Ask AI
-                </a>
-              </li>
             </ul>
           </div>
+          {% endif %}
 
         </div>
       </nav>

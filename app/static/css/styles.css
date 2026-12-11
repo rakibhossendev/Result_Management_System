@@ -129,9 +129,11 @@ p {
 }
 
 /* ============================================
-   NAVBAR (base.html header)
-   Blue gradient bar, rounded bottom corners,
-   sticky, collapses to a menu button on phones.
+   NAVBAR (base.html header) - minimal, clean
+   - No bar on the page: just the logo + name sitting on the background
+   - After you scroll it becomes a soft frosted strip
+   - Pages that add links (staff pages) get plain text links
+   - Phone: two-line menu button, links open in a small white card
    Bootstrap's .container is reset here so the
    navbar and pages share the same 1200px width.
    ============================================ */
@@ -141,162 +143,195 @@ p {
   max-width: 1200px !important;
 }
 
-/* ── Bar ── */
-.rms-nav {
+.nb {
+  --nb-primary: var(--primary-color, #0b5fd0);
+  --nb-primary-light: var(--primary-light, #e8f0fe);
+  --nb-gradient: var(--gradient-primary, linear-gradient(135deg, #0361cc 0%, #049fe8 55%, #00d0ff 100%));
+  --nb-text: var(--text-dark, #0f1b2d);
+  --nb-muted: var(--medium-gray, #64748b);
+  --nb-border: var(--border-light, #e3eaf3);
+
   position: sticky;
   top: 0;
   z-index: 1030;
-  background: linear-gradient(90deg, #0062c4 0%, #0080d6 60%, #0096e0 100%);
-  border-radius: 0 0 22px 22px;
-  box-shadow: 0 10px 26px rgba(0, 102, 204, .25);
-  transition: box-shadow .25s ease;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
-.rms-nav.is-scrolled { box-shadow: 0 14px 34px rgba(0, 60, 140, .35); }
+/* once the page scrolls, the bar turns into a soft frosted strip */
+.nb.is-scrolled {
+  background: rgba(255, 255, 255, .88);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--nb-border);
+  box-shadow: 0 8px 22px -16px rgba(11, 95, 208, .45);
+}
 
-.rms-nav-bar { padding: 12px 0; }
-.rms-nav-inner { gap: 12px; }
+/* Bootstrap's navbar padding is replaced by our own sizing */
+.nb .nb-bar { padding: 0; height: auto; }
+.nb .nb-inner {
+  min-height: 68px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+}
 
 /* ── Brand ── */
-.rms-brand {
+.nb .nb-brand {
+  min-width: 0;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  min-width: 0;
+  gap: .65rem;
   margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--nb-text);
   text-decoration: none;
 }
-.rms-brand:hover { text-decoration: none; }
-.rms-brand:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 14px; }
-
-.rms-brand-mark {
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  background: rgba(255, 255, 255, .2);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
+.nb .nb-brand:hover { color: var(--nb-text); }
+.nb .nb-mark {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  transition: transform .25s ease, background .25s ease;
+  color: #fff;
+  background: var(--nb-gradient);
+  border-radius: 12px;
+  box-shadow: 0 10px 18px -10px rgba(3, 97, 204, .7);
 }
-.rms-brand:hover .rms-brand-mark { transform: rotate(-6deg) scale(1.04); background: rgba(255, 255, 255, .28); }
-.rms-brand-mark svg {
-  width: 22px;
-  height: 22px;
+.nb .nb-mark svg {
+  width: 20px;
+  height: 20px;
   fill: none;
-  stroke: #fff;
+  stroke: currentColor;
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.rms-brand-name {
-  font-family: 'Poppins', sans-serif;
-  font-size: 1.2rem;
-  font-weight: 700;
-  line-height: 1.2;
-  color: #fff !important;
-  min-width: 0;
-}
+.nb .nb-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* ── Links ── */
-.rms-links { gap: 6px; align-items: center; }
-.rms-link {
+/* ── Links (also styles links added in child templates) ── */
+.nb .nb-links {
+  align-items: center;
+  gap: .15rem;
+  margin: 0;
+  padding: 0;
+}
+.nb .nb-links .nav-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 0 18px !important;
-  font-size: .9rem;
+  gap: .4rem;
+  padding: .55rem .9rem;
+  font-family: 'Inter', sans-serif;
+  font-size: .94rem;
   font-weight: 600;
-  color: #fff !important;
-  border-radius: 999px;
-  transition: background .2s ease, color .2s ease, transform .2s ease;
+  line-height: 1.2;
+  color: var(--nb-muted);
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  text-decoration: none;
+  transition: color .15s ease, background-color .15s ease;
 }
-.rms-link:hover,
-.rms-link:focus-visible,
-.rms-link.is-active { background: rgba(255, 255, 255, .2); color: #fff !important; }
-.rms-link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.nb .nb-links .nav-link:hover,
+.nb .nb-links .nav-link:focus { color: var(--nb-primary); background: none; }
 
-/* "Ask AI" = solid white pill */
-.rms-link-ai {
-  background: #fff;
-  color: #0066cc !important;
+/* current page: blue text + small underline */
+.nb .nb-links .nav-link.is-active,
+.nb .nb-links .nav-link.active { color: var(--nb-primary); background: none; }
+.nb .nb-links .nav-link.is-active::after,
+.nb .nb-links .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: .9rem;
+  right: .9rem;
+  bottom: .2rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--nb-primary);
 }
-.rms-link-ai:hover,
-.rms-link-ai:focus-visible {
-  background: #f2f8ff;
-  color: #0052a3 !important;
-  transform: translateY(-1px);
-}
-.rms-link-ai svg {
+
+.nb .nb-links .nav-link svg {
   width: 16px;
   height: 16px;
+  flex-shrink: 0;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+/* Ask AI: just a blue link */
+.nb .nb-links .nb-link-ai { color: var(--nb-primary); }
+.nb .nb-links .nb-link-ai:hover { color: var(--nb-text); }
 
-/* ── Mobile menu button (animated hamburger → X) ── */
-.rms-toggler {
-  width: 44px;
-  height: 44px;
-  padding: 0;
+.nb .nav-link:focus-visible,
+.nb .nb-brand:focus-visible,
+.nb .nb-toggler:focus-visible { outline: 2px solid var(--nb-primary); outline-offset: 2px; }
+
+/* ── Menu button (phone) ── */
+.nb .nb-toggler {
+  padding: .55rem;
   border: 0;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, .2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border-radius: 10px;
+  box-shadow: none;
 }
-.rms-toggler:focus { box-shadow: none; }
-.rms-toggler:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.rms-toggler-bars {
-  width: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.rms-toggler-bars span {
+.nb .nb-toggler:hover { background: var(--nb-primary-light); }
+.nb .nb-bars { display: flex; flex-direction: column; gap: 6px; width: 22px; }
+.nb .nb-bars span {
   display: block;
   height: 2px;
+  background: var(--nb-text);
   border-radius: 2px;
-  background: #fff;
-  transition: transform .25s ease, opacity .2s ease;
+  transition: transform .2s ease;
 }
-.rms-toggler[aria-expanded="true"] .rms-toggler-bars span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-.rms-toggler[aria-expanded="true"] .rms-toggler-bars span:nth-child(2) { opacity: 0; }
-.rms-toggler[aria-expanded="true"] .rms-toggler-bars span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+/* turns into an X while the menu is open */
+.nb .nb-toggler[aria-expanded="true"] .nb-bars span:nth-child(1) { transform: translateY(4px) rotate(45deg); }
+.nb .nb-toggler[aria-expanded="true"] .nb-bars span:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
 
 /* ── Navbar responsive ── */
 @media (max-width: 767.98px) {
-  .rms-nav { border-radius: 0 0 18px 18px; }
-  .rms-nav-bar { padding: 10px 0; }
-  .rms-brand-mark { width: 38px; height: 38px; border-radius: 12px; }
-  .rms-brand-name { font-size: 1rem; }
-
-  /* opened menu: full-width, easy-to-tap rows */
-  .navbar-collapse { flex-basis: 100%; }
-  .rms-links {
-    align-items: stretch;
-    padding: 12px 0 6px;
-    margin-top: 10px;
-    border-top: 1px solid rgba(255, 255, 255, .25);
+  .nb .nb-inner { min-height: 60px; }
+  .nb .navbar-collapse {
+    flex-basis: 100%;
+    margin-bottom: .75rem;
+    padding: .4rem;
+    background: #fff;
+    border: 1px solid var(--nb-border);
+    border-radius: 16px;
+    box-shadow: 0 14px 30px -18px rgba(11, 95, 208, .45);
   }
-  .rms-link { min-height: 48px; padding: 0 16px !important; border-radius: 14px; }
-  .rms-link-ai { justify-content: center; margin-top: 4px; }
+  .nb .nb-links { align-items: stretch; gap: .1rem; }
+  .nb .nb-links .nav-link { padding: .8rem .75rem; border-radius: 10px; }
+  .nb .nb-links .nav-link:hover { background: var(--nb-primary-light); }
+  .nb .nb-links .nav-link.is-active,
+  .nb .nb-links .nav-link.active { background: var(--nb-primary-light); }
+  .nb .nb-links .nav-link.is-active::after,
+  .nb .nb-links .nav-link.active::after { display: none; }
+}
+@media (max-width: 380px) {
+  .nb .nb-brand { font-size: .95rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rms-brand:hover .rms-brand-mark,
-  .rms-link-ai:hover { transform: none; }
+  .nb, .nb .nav-link, .nb .nb-bars span { transition: none; }
+}
+@media print {
+  .nb { display: none; }
 }
 
 /* ============================================
    SITE FOOTER (base.html)
-   Matches the navbar: blue gradient, rounded
-   top corners, 3 team GitHub cards.
+   Blue gradient, rounded top corners,
+   3 team GitHub cards.
    ============================================ */
 
 .rms-footer {
@@ -325,6 +360,29 @@ p {
 }
 .rms-footer-logo:hover { text-decoration: none; }
 .rms-footer-logo:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 14px; }
+
+/* footer logo mark */
+.rms-brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.rms-brand-mark svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .rms-footer-name {
   font-family: 'Poppins', sans-serif;
   font-size: 1.1rem;
@@ -1038,10 +1096,6 @@ body::before {
   outline: 2px solid var(--primary-color);
   outline-offset: 2px;
 }
-
-/* ============================================
-   PRINT STYLES
-   ============================================ */
 
 @media print {
   body {

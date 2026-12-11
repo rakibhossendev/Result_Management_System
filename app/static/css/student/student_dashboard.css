@@ -61,6 +61,7 @@ body:has(.sd-page) {
   justify-content: space-between;
   gap: 1rem;
 }
+/* Left side of the top bar */
 .sd-bar-left { display: flex; align-items: center; gap: .85rem; min-width: 0; }
 .sd-brand {
   flex-shrink: 0;
