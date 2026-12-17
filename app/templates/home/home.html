@@ -7,139 +7,121 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
 {% endblock %}
 
+{# Floating navbar for the home page only #}
+{% block navbar %}
+  <header class="hm-nav" id="rms-nav">
+    <nav class="navbar navbar-expand-md" aria-label="Main navigation">
+      <a class="hm-brand" href="{{ url_for('home.home') }}" aria-label="Result Management System - Home">
+        <span class="hm-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11"/><path d="M12 20V4"/><path d="M19 20v-6"/></svg>
+        </span>
+        <span class="hm-brand-name">Result Management System</span>
+      </a>
+
+      <button class="navbar-toggler hm-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#hmNav"
+              aria-controls="hmNav" aria-expanded="false" aria-label="Toggle navigation">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <div class="collapse navbar-collapse" id="hmNav">
+        <ul class="navbar-nav mx-auto hm-links">
+          <li class="nav-item"><a class="nav-link is-active" href="{{ url_for('home.home') }}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/ask">Ask AI</a></li>
+        </ul>
+        <a href="{{ url_for('login.login') }}" class="hm-nav-btn">
+          Staff sign in
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+{% endblock %}
+
 {% block content %}
-  <main class="hm-page">
+  <div class="hm-page">
+    <section class="hm-hero">
 
-    <div class="hm-landing">
+      <!-- Left: headline + search -->
+      <div class="hm-copy">
+        <h1 class="hm-title">
+          Find Your Result.
+          <span class="hm-title-accent">In Seconds.</span>
+        </h1>
 
-      <!-- Hero: intro text + search -->
-      <section class="hm-hero">
-        <div class="hm-lead">
-          <h2>Your results, <em>all in one place</em></h2>
-          <p>Look up your academic results with just a roll number and see your performance details instantly. Results appear here as soon as your school publishes them.</p>
-          <ol class="hm-steps">
-            <li><span>1</span>Enter roll number</li>
-            <li><span>2</span>Search</li>
-            <li><span>3</span>View result</li>
-          </ol>
-        </div>
+        <p class="hm-lead">Enter your roll number to see your marks, grades and CGPA.</p>
 
-        <div class="hm-cell hm-search">
+        <form method="POST" class="hm-form">
+          {% if search.hidden_tag %}
+            {{ search.hidden_tag() }}
+          {% endif %}
 
-          <!-- Illustration: result sheet + magnifier -->
-          <svg class="hm-illo" viewBox="0 0 210 150" aria-hidden="true">
-            <defs>
-              <linearGradient id="hmg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#0361cc"/>
-                <stop offset=".55" stop-color="#049fe8"/>
-                <stop offset="1" stop-color="#00d0ff"/>
-              </linearGradient>
-            </defs>
-            <ellipse cx="105" cy="136" rx="78" ry="8" fill="#dcebff"/>
-            <rect x="38" y="18" width="104" height="108" rx="14" fill="#dcebff"/>
-            <rect x="60" y="30" width="108" height="108" rx="14" fill="#fff" style="stroke:#dbe5f1;stroke-width:1.5"/>
-            <rect x="76" y="48" width="52" height="9" rx="4.5" fill="#dbe5f1"/>
-            <rect x="76" y="68" width="76" height="7" rx="3.5" fill="#dbe5f1"/>
-            <rect x="76" y="84" width="76" height="7" rx="3.5" fill="#dbe5f1"/>
-            <rect x="76" y="100" width="76" height="9" rx="4.5" fill="#dcebff"/>
-            <rect class="hm-fill" x="76" y="100" width="54" height="9" rx="4.5" fill="url(#hmg)"/>
-            <g class="hm-check">
-              <circle cx="160" cy="38" r="19" fill="url(#hmg)"/>
-              <path d="M151 38l6 6 11-12" fill="none" style="stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round"/>
-            </g>
-            <g class="hm-lens">
-              <circle cx="64" cy="104" r="23" fill="#fff" fill-opacity=".85" style="stroke:url(#hmg);stroke-width:6"/>
-              <path d="M81 121l18 18" fill="none" style="stroke:url(#hmg);stroke-width:7;stroke-linecap:round"/>
-            </g>
-            <g transform="translate(26 34)"><path class="hm-spark" d="M0-7L2-2 7 0 2 2 0 7-2 2-7 0-2-2z" fill="#00d0ff"/></g>
-            <g transform="translate(191 80)"><path class="hm-spark sp2" d="M0-6L1.7-1.7 6 0 1.7 1.7 0 6-1.7 1.7-6 0-1.7-1.7z" fill="#049fe8"/></g>
-          </svg>
-
-          <h1 class="hm-title">Find your <em>result</em></h1>
-
-          <!-- Search form -->
-          <form method="POST" class="hm-form">
-            {% if search.hidden_tag %}
-              {{ search.hidden_tag() }}
-            {% endif %}
-
-            <div class="hm-field">
-              <label for="{{ search.roll.id }}" class="hm-sr">Roll Number</label>
-              <div class="hm-input-wrap">
-                <svg class="hm-input-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
-                </svg>
-                {{ search.roll(
-                  class="hm-input",
-                  id=search.roll.id,
-                  placeholder="Enter your roll number",
-                  required="required",
-                  autocomplete="off"
-                ) }}
-              </div>
-              {% if search.roll.errors %}
-                <small class="hm-error">{{ search.roll.errors[0] }}</small>
-              {% endif %}
-            </div>
-
-            <!-- Demo roll number: easy to read, tap "Use it" to fill the box -->
-            <div class="hm-demo">
-              <div class="hm-demo-text">
-                <span class="hm-demo-label">Demo roll number</span>
-                <span class="hm-demo-roll">322112</span>
-              </div>
-              <button type="button" class="hm-demo-use" data-roll="322112" aria-label="Use demo roll number 322112">Use it</button>
-            </div>
-
+          <label for="{{ search.roll.id }}" class="hm-sr">Roll Number</label>
+          <div class="hm-bar">
+            <svg class="hm-bar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            {{ search.roll(
+              class="hm-input",
+              id=search.roll.id,
+              placeholder="Roll number",
+              required="required",
+              autocomplete="off"
+            ) }}
             <button type="submit" class="hm-btn">
               <span>Search</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
-          </form>
-
-          <a href="{{ url_for('login.login') }}" class="hm-link">Staff sign in</a>
-        </div>
-      </section>
-
-      <!-- Strip: features + help -->
-      <div class="hm-strip">
-        <article class="hm-cell hm-vert hm-f1">
-          <span class="hm-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
-          <div class="hm-text">
-            <h3>Search by roll number</h3>
-            <p>Find your result in seconds.</p>
           </div>
-        </article>
+          {% if search.roll.errors %}
+            <small class="hm-error">{{ search.roll.errors[0] }}</small>
+          {% endif %}
 
-        <article class="hm-cell hm-vert hm-f2">
-          <span class="hm-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></span>
-          <div class="hm-text">
-            <h3>View your performance</h3>
-            <p>Marks, grades and overall result.</p>
-          </div>
-        </article>
-
-        <article class="hm-cell hm-vert hm-f3">
-          <span class="hm-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
-          <div class="hm-text">
-            <h3>Instant access</h3>
-            <p>No sign-up needed. Just search.</p>
-          </div>
-        </article>
-
-        <aside class="hm-cell hm-vert hm-help">
-          <span class="hm-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.2 1.8-2.2 3.5"/><path d="M12 17h.01"/></svg></span>
-          <div class="hm-text">
-            <h3>Need help?</h3>
-            <p><a href="mailto:support@example.com">support@example.com</a></p>
-          </div>
-        </aside>
+          <p class="hm-demo">
+            Demo roll number <strong>322112</strong>
+            <button type="button" class="hm-demo-use" data-roll="322112" aria-label="Use demo roll number 322112">Use it</button>
+          </p>
+        </form>
       </div>
 
-    </div>
+      <!-- Right: showcase card -->
+      <div class="hm-show" aria-hidden="true">
+        <div class="hm-card">
 
-    <footer class="hm-footer">&copy; Result Management System</footer>
-  </main>
+          <div class="hm-rings">
+            <div class="hm-disc">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 10v6"/></svg>
+            </div>
+          </div>
+
+          <div class="hm-badge hm-badge-a">
+            <span class="hm-badge-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            Official results
+          </div>
+
+          <h2 class="hm-card-title">Every Result,<span>One Search Away.</span></h2>
+
+          <div class="hm-tiles">
+            <div class="hm-tile">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11H15M9 15H15M17 21H7C5.9 21 5 20.1 5 19V5c0-1.1.9-2 2-2h5.6a1 1 0 0 1 .7.3l5.4 5.4a1 1 0 0 1 .3.7V19c0 1.1-.9 2-2 2z"/></svg>
+              Marks
+            </div>
+            <div class="hm-tile">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/><path d="M8.2 13.5L7 22l5-3 5 3-1.2-8.5"/></svg>
+              Grades
+            </div>
+            <div class="hm-tile">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>
+              CGPA
+            </div>
+          </div>
+
+          <div class="hm-badge hm-badge-b">
+            <span class="hm-badge-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+            Ready to search
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </div>
 {% endblock %}
 
 {% block extra_js %}
